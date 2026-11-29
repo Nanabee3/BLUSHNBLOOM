@@ -1,21 +1,33 @@
 <?php
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+function isLoggedIn()
+{
+    return isset($_SESSION['user_id']);
+}
 
 function requireLogin()
 {
-    if (!isset($_SESSION['user_id'])) {
-        header('Location: ../login.php');
-        exit;
+    if (!isLoggedIn()) {
+        header("Location: ../login.php");
+        exit();
+    }
+}
+
+function requireRole($role)
+{
+    requireLogin();
+
+    if (!isset($_SESSION['role']) || $_SESSION['role'] !== $role) {
+        header("Location: ../index.php");
+        exit();
     }
 }
 
 function requireAdmin()
 {
-    requireLogin();
-
-    if ($_SESSION['role'] !== 'admin') {
-        header('Location: ../index.php');
-        exit;
-    }
+    requireRole('admin');
 }

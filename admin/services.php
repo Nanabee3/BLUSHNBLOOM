@@ -5,54 +5,129 @@ require_once __DIR__ . '/../includes/auth.php';
 
 requireAdmin();
 
-$stmt = $pdo->query("SELECT id, service_name, description, price, duration FROM services ORDER BY id ASC");
+// Fetch all services from the database
+$stmt = $pdo->query("
+    SELECT service_id, service_name, description, price, duration, status
+    FROM services
+    ORDER BY service_id ASC
+");
+
 $services = $stmt->fetchAll();
 
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Manage Services - Blush & Bloom</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff5f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #b76e79;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ead5da;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e8b4bd;
+            color: #4b2630;
+        }
+
+        .active {
+            color: green;
+            font-weight: bold;
+        }
+
+        .inactive {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
 
     <h1>Manage Services</h1>
 
-    <p>Services available in Blush & Bloom.</p>
+    <p>View all services available at Blush & Bloom.</p>
 
-    <?php if (count($services) > 0): ?>
+    <table>
+        <thead>
+            <tr>
+                <th>Service ID</th>
+                <th>Service Name</th>
+                <th>Description</th>
+                <th>Price (NPR)</th>
+                <th>Duration</th>
+                <th>Status</th>
+            </tr>
+        </thead>
 
-        <table border="1" cellpadding="8">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Service Name</th>
-                    <th>Description</th>
-                    <th>Price</th>
-                    <th>Duration</th>
-                </tr>
-            </thead>
+        <tbody>
 
-            <tbody>
+            <?php if (count($services) > 0): ?>
+
                 <?php foreach ($services as $service): ?>
+
                     <tr>
-                        <td><?php echo htmlspecialchars($service['id']); ?></td>
-                        <td><?php echo htmlspecialchars($service['service_name']); ?></td>
-                        <td><?php echo htmlspecialchars($service['description']); ?></td>
-                        <td>Rs. <?php echo htmlspecialchars($service['price']); ?></td>
-                        <td><?php echo htmlspecialchars($service['duration']); ?> minutes</td>
+                        <td>
+                            <?php echo htmlspecialchars($service['service_id']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($service['service_name']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($service['description'] ?? ''); ?>
+                        </td>
+
+                        <td>
+                            NPR <?php echo number_format((float)$service['price'], 2); ?>
+                        </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($service['duration']); ?> minutes
+                        </td>
+
+                        <td class="<?php echo htmlspecialchars($service['status']); ?>">
+                            <?php echo htmlspecialchars(ucfirst($service['status'])); ?>
+                        </td>
                     </tr>
+
                 <?php endforeach; ?>
-            </tbody>
-        </table>
 
-    <?php else: ?>
+            <?php else: ?>
 
-        <p>No services found.</p>
+                <tr>
+                    <td colspan="6">No services found.</td>
+                </tr>
 
-    <?php endif; ?>
+            <?php endif; ?>
+
+        </tbody>
+    </table>
 
 </body>
 </html>
