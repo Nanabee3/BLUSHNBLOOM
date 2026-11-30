@@ -541,10 +541,15 @@ if (empty($errorMessage)) {
             background: #fff8fa;
         }
 
-        .service-option input {
-            margin-top: 4px;
-            accent-color: #b76e79;
-        }
+       .service-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 3px 0 0;
+    padding: 0;
+    accent-color: #b76e79;
+    cursor: pointer;
+}
 
         .service-name {
             font-weight: bold;
