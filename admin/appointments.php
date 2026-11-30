@@ -3,6 +3,7 @@
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/activity_logger.php';
 
 requireAdmin();
 
@@ -51,13 +52,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
                     SET status = :status
                     WHERE appointment_id = :appointment_id
                 ");
+               $stmt->execute([
+    ':status' => $newStatus,
+    ':appointment_id' => $appointmentId
+]);
 
-                $stmt->execute([
-                    ':status' => $newStatus,
-                    ':appointment_id' => $appointmentId
-                ]);
+logActivity(
+    $pdo,
+    (int) $_SESSION['user_id'],
+    'APPOINTMENT_UPDATED',
+    'Admin changed appointment #' . $appointmentId . ' status to ' . $newStatus
+);
 
-                $message = 'Appointment status updated successfully.';
+$message = 'Appointment status updated successfully.';
+
 
             } catch (PDOException $e) {
                 error_log($e->getMessage());

@@ -6,12 +6,21 @@ error_reporting(E_ALL);
 
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/activity_logger.php';
 
 if (isLoggedIn()) {
-    header("Location: customer/dashboard.php");
+    $role = $_SESSION['role'] ?? 'customer';
+
+    if ($role === 'admin') {
+        header("Location: admin/dashboard.php");
+    } elseif ($role === 'beautician') {
+        header("Location: beautician/dashboard.php");
+    } else {
+        header("Location: customer/dashboard.php");
+    }
+
     exit();
 }
-
 $errors = [];
 $full_name = '';
 $email = '';
@@ -62,16 +71,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 (full_name, email, phone, password, role)
                 VALUES (?, ?, ?, ?, 'customer')"
             );
+        $stmt->execute([
+    $full_name,
+    $email,
+    $phone,
+    $hashed_password
+]);
 
-            $stmt->execute([
-                $full_name,
-                $email,
-                $phone,
-                $hashed_password
-            ]);
+$newUserId = (int) $pdo->lastInsertId();
 
-            header("Location: login.php?registered=1");
-            exit();
+logActivity(
+    $pdo,
+    $newUserId,
+    'USER_REGISTERED',
+    $full_name . ' registered a new customer account'
+);
+
+header("Location: login.php?registered=1");
+exit();
+
         }
     }
 }

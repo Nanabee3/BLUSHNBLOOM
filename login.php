@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/activity_logger.php';
 
 if (isLoggedIn()) {
     if ($_SESSION['role'] === 'customer') {
@@ -39,6 +40,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['full_name'] = $user['full_name'];
             $_SESSION['email'] = $user['email'];
             $_SESSION['role'] = $user['role'];
+            logActivity(
+    $pdo,
+    (int) $user['user_id'],
+    'LOGIN',
+    $user['full_name'] . ' logged in successfully'
+);
 
             if ($user['role'] === 'customer') {
                 header("Location: customer/dashboard.php");
