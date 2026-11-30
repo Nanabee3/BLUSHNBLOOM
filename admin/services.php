@@ -4,6 +4,7 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 
 requireAdmin();
+$updated = isset($_GET['updated']) && $_GET['updated'] === '1';
 
 // Fetch all services from the database
 $stmt = $pdo->query("
@@ -71,6 +72,16 @@ $services = $stmt->fetchAll();
     <h1>Manage Services</h1>
 
     <p>View all services available at Blush & Bloom.</p>
+    <?php if ($updated): ?>
+    <p style="
+        background: #e8f7ec;
+        color: #287a3e;
+        padding: 12px;
+        border-radius: 6px;
+    ">
+        Service details updated successfully.
+    </p>
+<?php endif; ?>
 
     <table>
         <thead>
@@ -81,6 +92,7 @@ $services = $stmt->fetchAll();
                 <th>Price (NPR)</th>
                 <th>Duration</th>
                 <th>Status</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -114,6 +126,14 @@ $services = $stmt->fetchAll();
                         <td class="<?php echo htmlspecialchars($service['status']); ?>">
                             <?php echo htmlspecialchars(ucfirst($service['status'])); ?>
                         </td>
+                        <td>
+    <a
+        href="edit_service.php?id=<?= urlencode((string) $service['service_id']) ?>"
+        style="display:inline-block; padding:8px 14px; background:#fce8ee; color:#88435b; border-radius:6px; text-decoration:none; font-weight:bold;"
+    >
+        Edit
+    </a>
+</td>
                     </tr>
 
                 <?php endforeach; ?>
@@ -121,7 +141,7 @@ $services = $stmt->fetchAll();
             <?php else: ?>
 
                 <tr>
-                    <td colspan="6">No services found.</td>
+                    <td colspan="7">No services found.</td>
                 </tr>
 
             <?php endif; ?>

@@ -179,7 +179,21 @@ function escape($value)
             gap: 7px;
             align-items: center;
         }
+        .edit-button {
+    display: inline-block;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    background: #fce8ee;
+    color: #88435b;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
 
+.edit-button:hover {
+    background: #f5d4df;
+}
         select, button {
             padding: 9px;
             border: 1px solid #e8c4d0;
@@ -302,7 +316,12 @@ function escape($value)
                                     <?= ucfirst(escape($beautician['availability'])) ?>
                                 </span>
                             </td>
-
+                        <a
+    href="edit_beautician.php?id=<?= escape($beautician['beautician_id']) ?>"
+    class="edit-button"
+>
+    Edit
+</a>
                             <td>
 
                                 <form method="POST" class="availability-form">
