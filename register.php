@@ -109,52 +109,232 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Create Account | Blush & Bloom</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff5f7, #f8e4eb);
+            color: #49343c;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 38px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(120, 65, 85, 0.12);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            color: #b85c7a;
+            font-size: 29px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            margin-top: 10px;
+            color: #806b73;
+            font-size: 14px;
+        }
+
+        .register-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 21px;
+            color: #49343c;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e8c4d0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #b85c7a;
+            box-shadow: 0 0 0 3px rgba(184, 92, 122, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #b85c7a;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #97445f;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #a12e2e;
+            padding: 11px;
+            margin-bottom: 12px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .login-link {
+            margin-top: 23px;
+            text-align: center;
+            font-size: 14px;
+            color: #806b73;
+        }
+
+        .login-link a {
+            color: #b85c7a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 27px 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Create Your Account</h1>
+<div class="register-container">
 
-<?php foreach ($errors as $error): ?>
-    <p style="color: red;">
-        <?= htmlspecialchars($error) ?>
-    </p>
-<?php endforeach; ?>
+    <div class="brand">
+        <h1>Blush & Bloom</h1>
+        <p>Beauty, elegance and self-care.</p>
+    </div>
 
-<form method="POST" action="register.php">
+    <h2 class="register-title">Create Your Account</h2>
 
-    <label>Full Name</label>
-    <input type="text" name="full_name"
-           value="<?= htmlspecialchars($full_name) ?>" required>
+    <?php foreach ($errors as $error): ?>
+        <div class="error">
+            <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+        </div>
+    <?php endforeach; ?>
 
-    <label>Email</label>
-    <input type="email" name="email"
-           value="<?= htmlspecialchars($email) ?>" required>
+    <form method="POST" action="register.php">
 
-    <label>Phone Number</label>
-    <input type="tel" name="phone"
-           value="<?= htmlspecialchars($phone) ?>"
-           maxlength="20" required>
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="Enter your full name"
+                value="<?= htmlspecialchars($full_name, ENT_QUOTES, 'UTF-8') ?>"
+                required
+            >
+        </div>
 
-    <label>Password</label>
-    <input type="password" name="password" required>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
+                required
+            >
+        </div>
 
-    <label>Confirm Password</label>
-    <input type="password" name="confirm_password" required>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Enter your phone number"
+                value="<?= htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') ?>"
+                maxlength="20"
+                required
+            >
+        </div>
 
-    <button type="submit">Register</button>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                required
+            >
+        </div>
 
-</form>
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Re-enter your password"
+                required
+            >
+        </div>
 
-<p>Already have an account?
-    <a href="login.php">Login here</a>
-</p>
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.php">Login here</a>
+    </div>
+
+</div>
 
 </body>
 </html>

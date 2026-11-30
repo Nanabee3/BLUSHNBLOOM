@@ -81,41 +81,216 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | Blush & Bloom</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff5f7, #f8e4eb);
+            color: #462631;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px 40px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(120, 65, 85, 0.12);
+        }
+
+        /* Logo section */
+        .brand {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 22px;
+    padding: 0;
+}
+
+ .brand-logo {
+    display: block;
+    width: 360px;
+    max-width: 100%;
+    height: 170px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0;
+}
+
+        /* Login heading */
+        .login-title {
+            margin: 0 0 25px;
+            text-align: center;
+            color: #91526a;
+            font-size: 23px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e8c4d0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #b85c7a;
+            box-shadow: 0 0 0 3px rgba(184, 92, 122, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #b85c7a;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #e47a9d;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .success {
+            background: #e8f7ec;
+            color: #287a3e;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #a54242;
+        }
+
+        .register-link {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+            color: #806b73;
+        }
+
+        .register-link a {
+            color: #c45a7d;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 490px) {
+            .login-container {
+                padding: 30px 22px;
+            }
+
+            .brand-logo {
+                width: 165px;
+                height: 110px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Welcome Back</h1>
-<p>Login to your Blush & Bloom account.</p>
+    <div class="login-container">
 
-<?php if (isset($_GET['registered'])): ?>
-    <p style="color: green;">
-        Registration successful! Please login.
-    </p>
-<?php endif; ?>
+        <div class="brand">
+            <img
+                src="img/logo.png"
+                alt="Blush & Bloom"
+                class="brand-logo"
+            >
+        </div>
 
-<?php if ($error !== ''): ?>
-    <p style="color: red;">
-        <?= htmlspecialchars($error) ?>
-    </p>
-<?php endif; ?>
+        <h2 class="login-title">Welcome Back</h2>
 
-<form method="POST" action="login.php">
+        <?php if (isset($_GET['registered'])): ?>
+            <div class="message success">
+                Registration successful! Please login.
+            </div>
+        <?php endif; ?>
 
-    <label>Email Address</label>
-    <input type="email" name="email" required>
+        <?php if ($error !== ''): ?>
+            <div class="message error">
+                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
 
-    <label>Password</label>
-    <input type="password" name="password" required>
+        <form method="POST" action="login.php">
 
-    <button type="submit">Login</button>
+            <div class="form-group">
+                <label for="email">Email Address</label>
 
-</form>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
 
-<p>Don't have an account?
-    <a href="register.php">Register here</a>
-</p>
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="register.php">Register here</a>
+        </div>
+
+    </div>
 
 </body>
 </html>
