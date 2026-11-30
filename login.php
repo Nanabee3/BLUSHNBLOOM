@@ -1,14 +1,18 @@
 
 <?php
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
 
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/activity_logger.php';
 
+// Redirect users who are already logged in.
 if (isLoggedIn()) {
     if ($_SESSION['role'] === 'customer') {
         header("Location: customer/dashboard.php");
+    } elseif ($_SESSION['role'] === 'admin') {
+        header("Location: admin/dashboard.php");
+    } elseif ($_SESSION['role'] === 'beautician') {
+        header("Location: beautician/dashboard.php");
     } else {
         header("Location: index.php");
     }
@@ -18,12 +22,14 @@ if (isLoggedIn()) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
     if ($email === '' || $password === '') {
         $error = "Please enter your email and password.";
     } else {
+
         $stmt = $pdo->prepare(
             "SELECT user_id, full_name, email, password, role
              FROM users
@@ -34,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
+
             session_regenerate_id(true);
 
             $_SESSION['user_id'] = $user['user_id'];
@@ -41,15 +48,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['email'] = $user['email'];
             $_SESSION['role'] = $user['role'];
 
+            // Record successful login activity.
+            logActivity(
+                $pdo,
+                (int) $user['user_id'],
+                'LOGIN',
+                $user['full_name'] . ' logged in successfully'
+            );
+
+            // Redirect according to user role.
             if ($user['role'] === 'customer') {
                 header("Location: customer/dashboard.php");
             } elseif ($user['role'] === 'admin') {
                 header("Location: admin/dashboard.php");
-            } else {
+            } elseif ($user['role'] === 'beautician') {
                 header("Location: beautician/dashboard.php");
+            } else {
+                header("Location: index.php");
             }
 
             exit();
+
         } else {
             $error = "Invalid email or password.";
         }

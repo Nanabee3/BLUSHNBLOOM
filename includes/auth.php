@@ -1,4 +1,3 @@
-
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -31,4 +30,14 @@ function requireRole($role)
 function requireCustomer()
 {
     requireRole('customer');
+}
+
+function requireAdmin()
+{
+    requireRole('admin');
+}
+
+function requireBeautician()
+{
+    requireRole('beautician');
 }

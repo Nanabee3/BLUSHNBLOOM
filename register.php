@@ -1,14 +1,23 @@
 
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/activity_logger.php';
 
+// Redirect users who are already logged in.
 if (isLoggedIn()) {
-    header("Location: customer/dashboard.php");
+
+    $role = $_SESSION['role'] ?? 'customer';
+
+    if ($role === 'admin') {
+        header("Location: admin/dashboard.php");
+    } elseif ($role === 'beautician') {
+        header("Location: beautician/dashboard.php");
+    } else {
+        header("Location: customer/dashboard.php");
+    }
+
     exit();
 }
 
@@ -18,18 +27,22 @@ $email = '';
 $phone = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $full_name = trim($_POST['full_name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
+
     $password = $_POST['password'] ?? '';
     $confirm_password = $_POST['confirm_password'] ?? '';
 
+    // Validate required fields.
     if ($full_name === '' || $email === '' || $phone === '') {
         $errors[] = "All fields are required.";
     }
+
     if (strlen($phone) > 20) {
-    $errors[] = "Phone number cannot exceed 20 characters.";
-}
+        $errors[] = "Phone number cannot exceed 20 characters.";
+    }
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Please enter a valid email address.";
@@ -44,19 +57,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
+
+        // Check whether the email is already registered.
         $check = $pdo->prepare(
             "SELECT user_id FROM users WHERE email = ?"
         );
+
         $check->execute([$email]);
 
         if ($check->fetch()) {
+
             $errors[] = "This email is already registered.";
+
         } else {
+
+            // Hash the password before saving it.
             $hashed_password = password_hash(
                 $password,
                 PASSWORD_DEFAULT
             );
 
+            // Create a customer account.
             $stmt = $pdo->prepare(
                 "INSERT INTO users
                 (full_name, email, phone, password, role)
@@ -69,6 +90,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $phone,
                 $hashed_password
             ]);
+
+            // Get the newly created user ID.
+            $newUserId = (int) $pdo->lastInsertId();
+
+            // Record registration activity.
+            logActivity(
+                $pdo,
+                $newUserId,
+                'USER_REGISTERED',
+                $full_name . ' registered a new customer account'
+            );
 
             header("Location: login.php?registered=1");
             exit();
@@ -107,8 +139,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <label>Phone Number</label>
     <input type="tel" name="phone"
-       value="<?= htmlspecialchars($phone) ?>"
-       maxlength="20" required>
+           value="<?= htmlspecialchars($phone) ?>"
+           maxlength="20" required>
+
     <label>Password</label>
     <input type="password" name="password" required>
 

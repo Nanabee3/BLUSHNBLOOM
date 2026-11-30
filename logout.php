@@ -1,15 +1,15 @@
 
 <?php
 
-// Start the session if it is not already active
+// Start the session if it is not already active.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Remove all session variables
+// Remove all session variables.
 $_SESSION = [];
 
-// Remove the session cookie
+// Remove the session cookie.
 if (ini_get('session.use_cookies')) {
 
     $params = session_get_cookie_params();
@@ -28,12 +28,11 @@ if (ini_get('session.use_cookies')) {
     );
 }
 
-// Destroy the session
+// Destroy the session.
 session_destroy();
 
-// Redirect to login page
+// Redirect to login page.
 header('Location: login.php');
 exit();
 
 ?>
-
