@@ -309,10 +309,26 @@ $appointments = $stmt->fetchAll();
                 padding: 12px;
             }
         }
+        .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    background-color: #b76e79;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    background-color: #9f5965;
+}
     </style>
 </head>
 
 <body>
+
+    <a href="dashboard.php" class="back-link">← Back to Dashboard</a>
 
     <h1>Manage Appointments</h1>
 

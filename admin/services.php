@@ -64,13 +64,30 @@ $services = $stmt->fetchAll();
             color: red;
             font-weight: bold;
         }
+        .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    background-color: #b76e79;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    background-color: #9f5965;
+}
     </style>
 </head>
 
 <body>
 
-    <h1>Manage Services</h1>
+   <body>
 
+    <a href="dashboard.php" class="back-link">← Back to Dashboard</a>
+
+    <h1>Manage Services</h1>
     <p>View all services available at Blush & Bloom.</p>
     <?php if ($updated): ?>
     <p style="
