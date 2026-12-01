@@ -60,17 +60,19 @@ function e($value)
 
     <style>
         body {
-            margin: 0;
-            background: #fff8fa;
-            font-family: Arial, sans-serif;
-            color: #44343b;
-        }
+    margin: 0;
+    background: #fff7f8;
+    font-family: Arial, sans-serif;
+    color: #44343b;
+}
 
-        .dashboard {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 20px;
-        }
+
+.dashboard {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+        
 
         .welcome {
             background: #f8dce6;
@@ -83,22 +85,73 @@ function e($value)
             margin-top: 0;
             color: #8b4561;
         }
+      .top-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    min-height: 88px;
+    box-sizing: border-box;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: -20px;
+    margin-bottom: 30px;
+    padding: 8px 4%;
+    background: #ffffff;
+    border-radius: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    gap: 20px;
+}
 
-        .nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
+.banner-logo img {
+    width: 210px;
+    height: 70px;
+    object-fit: contain;
+    display: block;
+}
 
-        .nav a, .book-btn {
-            background: #a95778;
-            color: white;
-            padding: 11px 18px;
-            text-decoration: none;
-            border-radius: 6px;
-        }
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+}
 
+.nav a {
+    background: transparent;
+    color: #624c54;
+    padding: 10px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.nav a:hover {
+    background: #fff1f4;
+}
+       .nav a {
+    background: none;
+    color: #624c54;
+    padding: 10px 12px;
+    text-decoration: none;
+    border: none;
+    border-radius: 0;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.nav a:hover {
+    background: none;
+    color: #b76e8b;
+}
+
+
+
+        
         .stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -124,11 +177,21 @@ function e($value)
         }
 
         .service-card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-        }
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+.service-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+    margin-bottom: 15px;
+}
         .service-card .book-btn {
     display: inline-block;
     margin-top: 15px;
@@ -173,19 +236,30 @@ function e($value)
 
 <div class="dashboard">
 
+    <header class="top-banner">
+
+        <div class="banner-logo">
+            <img src="../img/logo.png" alt="Blush & Bloom Logo">
+        </div>
+
+        <nav class="nav">
+            <a href="../index.php">Home</a>
+            <a href="dashboard.php">Dashboard</a>
+            <a href="book.php">Book Appointment</a>
+            <a href="appointments.php">My Appointments</a>
+            <a href="profile.php">My Profile</a>
+            <a href="../logout.php">Logout</a>
+        </nav>
+
+    </header>
+
     <section class="welcome">
         <h1>Welcome, <?= e($full_name) ?>!</h1>
         <p>Welcome to your Blush & Bloom customer dashboard.</p>
         <p>Manage your appointments and explore our beauty services.</p>
     </section>
 
-    <nav class="nav">
-        <a href="dashboard.php">Dashboard</a>
-        <a href="book.php">Book Appointment</a>
-        <a href="appointments.php">My Appointments</a>
-        <a href="profile.php">My Profile</a>
-        <a href="../logout.php">Logout</a>
-    </nav>
+    
 
     <section class="stats">
         <div class="card">
@@ -251,8 +325,29 @@ function e($value)
             <div class="service-grid">
 
                 <?php foreach ($services as $service): ?>
-                    <div class="service-card">
-                        <h3><?= e($service['service_name']) ?></h3>
+                   <div class="service-card">
+    <?php
+        $serviceImages = [
+            'Haircut' => 'haircut.jpg',
+            'Facial' => 'facial.jpg',
+            'Hair Spa' => 'hair-spa.jpg',
+            'Manicure' => 'manicure.jpg',
+            'Pedicure' => 'pedicure.jpg',
+            'Hair Coloring' => 'hair-coloring.jpg'
+        ];
+
+        $imageName = $serviceImages[$service['service_name']] ?? '';
+    ?>
+
+    <?php if ($imageName !== ''): ?>
+        <img
+            src="../img/blush_bloom_service_photos/<?= e($imageName) ?>"
+            alt="<?= e($service['service_name']) ?>"
+            class="service-image"
+        >
+    <?php endif; ?>
+
+    <h3><?= e($service['service_name']) ?></h3>
 
                         <p><?= e($service['description'] ?? '') ?></p>
 

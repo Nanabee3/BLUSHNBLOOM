@@ -1,0 +1,9 @@
+# macOS system files
+.DS_Store
+
+# Project backups
+customer/dashboard_backup.php
+
+# Temporary files
+*.log
+*.tmp
