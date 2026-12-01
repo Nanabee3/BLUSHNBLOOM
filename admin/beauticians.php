@@ -7,6 +7,15 @@ requireAdmin();
 
 $message = '';
 $messageType = '';
+if (isset($_GET['added']) && $_GET['added'] === '1') {
+    $message = 'Beautician account created successfully!';
+    $messageType = 'success';
+}
+
+if (isset($_GET['updated']) && $_GET['updated'] === '1') {
+    $message = 'Beautician details updated successfully!';
+    $messageType = 'success';
+}
 
 // Create CSRF token
 if (empty($_SESSION['csrf_token'])) {
@@ -252,17 +261,25 @@ function escape($value)
 <div class="container">
 
     <div class="top-bar">
-        <div>
-            <h1>Manage Beauticians</h1>
-            <p class="subtitle">
-                View beautician details and manage availability.
-            </p>
-        </div>
+    <div>
+        <h1>Manage Beauticians</h1>
+        <p class="subtitle">
+            View beautician details and manage availability.
+        </p>
+    </div>
+
+    <div style="display: flex; gap: 15px; align-items: center;">
+        <a href="add_beautician.php"
+           style="background: #b85c7a; color: white; padding: 11px 16px;
+                  border-radius: 7px; text-decoration: none; font-weight: bold;">
+            + Add Beautician
+        </a>
 
         <a class="back-link" href="dashboard.php">
             Back to Dashboard
         </a>
     </div>
+</div>
 
     <?php if ($message !== ''): ?>
         <div class="message <?= escape($messageType) ?>">
@@ -316,13 +333,16 @@ function escape($value)
                                     <?= ucfirst(escape($beautician['availability'])) ?>
                                 </span>
                             </td>
-                        <a
-    href="edit_beautician.php?id=<?= escape($beautician['beautician_id']) ?>"
-    class="edit-button"
->
-    Edit
-</a>
-                            <td>
+                        <td>
+    <a
+        href="edit_beautician.php?id=<?= escape($beautician['beautician_id']) ?>"
+        class="edit-button"
+    >
+        Edit
+    </a>
+</td>
+
+<td>
 
                                 <form method="POST" class="availability-form">
 
