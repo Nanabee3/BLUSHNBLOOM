@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS appointment_services (
     appointment_id INT NOT NULL,
     service_id INT NOT NULL,
     service_name VARCHAR(100) NOT NULL,
-    price DECIMAL(10, 2) NOT NULL,
+    unit_price DECIMAL(10, 2) NOT NULL,
     duration INT NOT NULL,
     CONSTRAINT fk_app_service_appointment
         FOREIGN KEY (appointment_id) REFERENCES appointments(appointment_id)
