@@ -5,6 +5,7 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/activity_logger.php';
 
+// Restrict access to logged-in beauticians
 requireRole('beautician');
 
 // Get the logged-in beautician's profile

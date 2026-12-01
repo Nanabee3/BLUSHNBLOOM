@@ -1,3 +1,8 @@
+/**
+ * Admin Dashboard - Blush & Bloom
+ * Displays overall parlour statistics and quick management links.
+ */
+
 
 <?php
 require_once __DIR__ . '/../config/db.php';
