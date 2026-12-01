@@ -1,5 +1,9 @@
 
 <?php
+/**
+ * Admin Dashboard - Blush & Bloom
+ * Displays overall parlour statistics and quick management links.
+ */
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/auth.php';
