@@ -260,13 +260,19 @@ function escape($value)
 
 <div class="container">
 
+    <a class="back-link" href="dashboard.php">
+        ←Back to Dashboard
+    </a>
+
     <div class="top-bar">
-    <div>
-        <h1>Manage Beauticians</h1>
-        <p class="subtitle">
-            View beautician details and manage availability.
-        </p>
-    </div>
+        <div>
+            <h1>Manage Beauticians</h1>
+            <p class="subtitle">
+                View beautician details and manage availability.
+            </p>
+        </div>
+
+
 
     <div style="display: flex; gap: 15px; align-items: center;">
         <a href="add_beautician.php"
@@ -275,9 +281,7 @@ function escape($value)
             + Add Beautician
         </a>
 
-        <a class="back-link" href="dashboard.php">
-            Back to Dashboard
-        </a>
+
     </div>
 </div>
 

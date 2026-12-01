@@ -84,6 +84,7 @@ $recentAppointments = $recentStmt->fetchAll();
             <a href="services.php">Manage Services</a>
             <a href="beauticians.php">Manage Beauticians</a>
             <a href="appointments.php">Appointments</a>
+            <a href="reports.php">Reports & Analytics</a>
             <a href="activity_logs.php">Activity Logs</a>
         </nav>
 

@@ -266,19 +266,18 @@ $activityLogs = $stmt->fetchAll();
                 padding: 12px;
             }
         }
-        .back-link {
-    display: inline-block;
-    margin-bottom: 20px;
-    padding: 10px 18px;
-    background-color: #b76e79;
-    color: white;
+   .back-link {
+    display: block;
+    width: fit-content;
+    color: #b85c7a;
     text-decoration: none;
-    border-radius: 6px;
     font-weight: bold;
+    margin-bottom: 20px;
+    text-align: left;
 }
 
 .back-link:hover {
-    background-color: #9f5965;
+    text-decoration: underline;
 }
     </style>
 </head>

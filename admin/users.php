@@ -272,8 +272,11 @@ function escape($value)
 </head>
 
 <body>
-
 <div class="container">
+
+    <a class="back-link" href="dashboard.php">
+        ←Back to Dashboard
+    </a>
 
     <div class="top-bar">
         <div>
@@ -282,6 +285,7 @@ function escape($value)
                 View registered users and manage their roles.
             </p>
         </div>
+    </div>
 
         <a class="back-link" href="dashboard.php">
             Back to Dashboard
