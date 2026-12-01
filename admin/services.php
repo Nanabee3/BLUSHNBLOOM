@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 
+// Restrict access to administrators only
 requireAdmin();
 $updated = isset($_GET['updated']) && $_GET['updated'] === '1';
 
